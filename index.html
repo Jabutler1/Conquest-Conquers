@@ -1,0 +1,166 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conquest Conquers</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#0f172a; color:#fff; }
+    header { text-align:center; padding:80px 20px; background:linear-gradient(135deg,#1e293b,#0f172a); }
+    h1 { font-size:3rem; margin-bottom:10px; }
+    p { color:#cbd5f5; }
+    .btn { background:#6366f1; padding:15px 25px; border:none; border-radius:8px; color:#fff; cursor:pointer; font-size:1rem; }
+    .section { padding:60px 20px; max-width:1000px; margin:auto; }
+    .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .card { background:#1e293b; padding:20px; border-radius:12px; }
+    footer { text-align:center; padding:30px; background:#020617; }
+
+    .dice-container { text-align:center; margin-top:30px; }
+    .dice { font-size:3rem; margin:10px; display:inline-block; }
+    .rolling { animation: roll 0.5s infinite; }
+    @keyframes roll {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .cards { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .card-preview {
+      width:150px;
+      height:200px;
+      background:#1e293b;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:10px;
+      cursor:pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card-preview:hover {
+      transform: scale(1.1);
+      box-shadow:0 0 20px rgba(99,102,241,0.7);
+    }
+
+    .card-detail {
+      display:none;
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      background:#020617;
+      padding:30px;
+      border-radius:12px;
+      z-index:1000;
+      max-width:300px;
+      text-align:center;
+    }
+
+    .overlay {
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.7);
+      z-index:999;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Conquest Conquers</h1>
+  <p>The Ultimate Strategy Battle Game</p>
+  <button class="btn" onclick="alert('Coming Soon!')">Play Now</button>
+</header>
+
+<section class="section">
+  <h2>Animated Dice Roll</h2>
+  <div class="dice-container">
+    <div id="dice1" class="dice">🎲</div>
+    <div id="dice2" class="dice">🎲</div>
+    <br><br>
+    <button class="btn" onclick="rollDice()">Roll Dice</button>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Interactive Card Previews</h2>
+  <div class="cards">
+    <div class="card-preview" onclick="showCard('Fireball','Deal 2 damage to enemy')">🔥 Fireball</div>
+    <div class="card-preview" onclick="showCard('Shield','Gain +2 defense')">🛡 Shield</div>
+    <div class="card-preview" onclick="showCard('Ambush','Instant win battle')">⚔️ Ambush</div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay" onclick="closeCard()"></div>
+<div class="card-detail" id="cardDetail"></div>
+
+<section class="section">
+  <h2>Features</h2>
+  <div class="features">
+    <div class="card">
+      <h3>⚔️ Strategic Battles</h3>
+      <p>Dice-based combat enhanced by territory and card effects.</p>
+    </div>
+    <div class="card">
+      <h3>🎴 55 Unique Cards</h3>
+      <p>Use powerful abilities to control the game.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 Territory Control</h3>
+      <p>Buy, defend, and conquer tiles across the board.</p>
+    </div>
+    <div class="card">
+      <h3>🔥 Dynamic Gameplay</h3>
+      <p>Every match plays differently with endless strategy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;">
+  <h2>Join the Battle</h2>
+  <p>Be the first to play Conquest Conquers online NOW!!</p>
+  <input type="email" placeholder="Enter your email" style="padding:10px;border-radius:8px;border:none;width:250px;">
+  <button class="btn">Notify Me</button>
+</section>
+
+<footer>
+  <p>© 2026 Conquest Conquers. All rights reserved.</p>
+</footer>
+
+<script>
+function rollDice() {
+  const d1 = document.getElementById('dice1');
+  const d2 = document.getElementById('dice2');
+
+  d1.classList.add('rolling');
+  d2.classList.add('rolling');
+
+  setTimeout(() => {
+    d1.classList.remove('rolling');
+    d2.classList.remove('rolling');
+
+    d1.textContent = Math.ceil(Math.random()*6);
+    d2.textContent = Math.ceil(Math.random()*6);
+  }, 800);
+}
+
+function showCard(title, desc) {
+  document.getElementById('overlay').style.display = 'block';
+  const detail = document.getElementById('cardDetail');
+  detail.style.display = 'block';
+  detail.innerHTML = `<h2>${title}</h2><p>${desc}</p><br><button onclick="closeCard()" class="btn">Close</button>`;
+}
+
+function closeCard() {
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('cardDetail').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
